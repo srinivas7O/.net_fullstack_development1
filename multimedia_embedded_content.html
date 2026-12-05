@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Multimedia and Embedded Content</title>
+
+<style>
+body {
+    background-color: lightblue;
+    font-family: Arial;
+    text-align: center;
+}
+
+h2 {
+    color: darkblue;
+}
+
+h3 {
+    color: red;
+}
+
+.container {
+    background-color: white;
+    width: 85%;
+    margin: auto;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+img {
+    width: 250px;
+    height: 150px;
+    border-radius: 10px;
+}
+
+audio {
+    width: 90%;
+}
+
+video {
+    width: 250px;
+    height: 180px;
+}
+
+iframe {
+    width: 90%;
+    height: 150px;
+    border: 2px solid black;
+}
+
+a {
+    color: blue;
+    font-size: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Multimedia and Embedded Content</h2>
+
+<div class="container">
+
+<h3>1. Image</h3>
+
+<img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=500"
+alt="Nature Image">
+
+<h3>2. Audio</h3>
+
+<audio controls>
+<source src="https://www.w3schools.com/html/horse.mp3"
+type="audio/mpeg">
+</audio>
+
+<h3>3. Video</h3>
+
+<video controls>
+<source src="https://www.w3schools.com/html/mov_bbb.mp4"
+type="video/mp4">
+</video>
+
+<h3>4. YouTube Video</h3>
+
+<a href="https://www.youtube.com/"
+target="_blank">
+Watch Video on YouTube
+</a>
+
+<h3>5. Embedded Content</h3>
+
+<iframe srcdoc="
+<html>
+<body style='background-color:lightyellow;text-align:center;'>
+<h2>Welcome</h2>
+<p>This is embedded HTML content.</p>
+</body>
+</html>">
+</iframe>
+
+</div>
+
+</body>
+</html>
