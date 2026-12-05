@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Registration Form</title>
+
+<style>
+body {
+    background-color: lightblue;
+    font-family: Arial;
+}
+
+h2 {
+    text-align: center;
+    color: darkblue;
+}
+
+form {
+    background-color: white;
+    width: 400px;
+    margin: auto;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+label {
+    display: inline-block;
+    width: 150px;
+    margin: 8px 0;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="password"],
+textarea {
+    padding: 8px;
+    width: 190px;
+    border: 1px solid gray;
+    border-radius: 5px;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    margin: 8px;
+}
+
+input[type="submit"] {
+    background-color: green;
+    color: white;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+input[type="reset"] {
+    background-color: red;
+    color: white;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<form>
+
+<h2>Registration Form</h2>
+
+<label>Full Name:</label>
+<input type="text" placeholder="Enter your full name" required>
+<br>
+
+<label>Username:</label>
+<input type="text" placeholder="Enter Username" required>
+<br>
+
+<label>Phone Number:</label>
+<input type="number" placeholder="Enter mobile number">
+<br>
+
+<label>Address:</label>
+<textarea placeholder="Enter address"></textarea>
+<br>
+
+<label>Password:</label>
+<input type="password" placeholder="Enter password" required>
+<br>
+
+<label>Re-enter Password:</label>
+<input type="password" placeholder="Re-enter password" required>
+<br>
+
+<label>Email:</label>
+<input type="email" placeholder="Enter your email" required>
+<br>
+
+<label>Gender:</label>
+<input type="radio" name="gender">Male
+<input type="radio" name="gender">Female
+<input type="radio" name="gender">Others
+<br><br>
+
+<label>Technical Skills:</label>
+<input type="checkbox">HTML<br>
+<input type="checkbox" style="margin-left:155px;">CSS<br>
+<input type="checkbox" style="margin-left:155px;">JavaScript<br>
+<input type="checkbox" style="margin-left:155px;">Python<br><br>
+
+<center>
+<input type="submit" value="Register">
+<input type="reset" value="Reset">
+</center>
+
+</form>
+
+</body>
+</html>
