@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Search</title>
+    <style>
+        div, ol { display: flex; flex-direction: column; align-items: center; }
+        li { background-color: lightblue; margin: 8px; padding: 5px; }
+    </style>
+</head>
+<body>
+    <div>
+        <input type="search" id="box" placeholder="Search skills">
+    </div>
+    <hr>
+    <ol>
+        <li>HTML</li>
+        <li>c++</li>
+        <li>c#</li>
+        <li>Python</li>
+        <li>.net</li>
+        <li>CSS</li>
+        <li>ruby</li>
+        <li>JavaScript</li>
+        
+    </ol>
+    <script>
+        let box = document.getElementById("box");
+        let items = document.querySelectorAll("ol li");
+        box.addEventListener("click", () => {
+            items.forEach(item => item.style.display = "block");
+        });
+        box.addEventListener("keyup", () => {
+    let val = box.value.toLowerCase();
+    items.forEach(item => {
+        if (item.textContent.toLowerCase().includes(val)) {
+            item.style.display = "block";
+        } else {
+            item.style.display = "none";
+        }
+            });
+        });
+    </script>
+</body>
+</html>

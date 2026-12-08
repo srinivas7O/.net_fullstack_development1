@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: lightgray;
+            text-align: center;
+        }
+
+        h1 {
+            color: darkblue;
+        }
+
+        #products {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .card {
+            background-color: white;
+            border: 1px solid gray;
+            width: 220px;
+            margin: 10px;
+            padding: 10px;
+        }
+
+        .card img {
+            width: 150px;
+            height: 150px;
+        }
+
+        .price {
+            color: green;
+            font-weight: bold;
+        }
+
+        button {
+            background-color: blue;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>Our Products</h1>
+    <button id="refresh">Show Different Products</button>
+    <div id="products"></div>
+
+    <script>
+        const productsDiv = document.getElementById("products");
+        const refreshBtn = document.getElementById("refresh");
+        const COUNT = 12;
+
+        let allProducts = [];
+
+        // Pick random items from an array
+        function getRandomProducts(list, count) {
+            const copy = [...list];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy.slice(0, count);
+        }
+
+        function showProducts() {
+            productsDiv.innerHTML = "";
+
+            getRandomProducts(allProducts, COUNT).forEach((product) => {
+                const card = document.createElement("div");
+                card.className = "card";
+
+                card.innerHTML = `
+                    <img src="${product.thumbnail}" alt="${product.title}">
+                    <h3>${product.title}</h3>
+                    <p>${product.category}</p>
+                    <p class="price">$${product.price}</p>
+                    <p>Rating: ${product.rating}</p>
+                    <button>Buy Now</button>
+                `;
+
+                productsDiv.appendChild(card);
+            });
+        }
+
+        fetch("https://dummyjson.com/products?limit=0&select=title,category,price,rating,thumbnail")
+            .then((response) => {
+                if (!response.ok) {
+                    throw new Error("HTTP error " + response.status);
+                }
+                return response.json();
+            })
+            .then((data) => {
+                allProducts = data.products;
+                showProducts();
+            })
+            .catch((err) => {
+                console.log(err);
+                productsDiv.textContent = "Could not load products.";
+            });
+
+        refreshBtn.addEventListener("click", showProducts);
+    </script>
+</body>
+</html>
