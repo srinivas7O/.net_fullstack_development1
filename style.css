@@ -1,0 +1,80 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: #222;
+  background: #f4f6f8;
+}
+
+header {
+  padding: 16px 24px;
+  color: white;
+  background: #263b80;
+}
+
+header h1 {
+  margin: 0 0 12px;
+}
+
+nav {
+  display: flex;
+  gap: 16px;
+}
+
+nav a {
+  color: white;
+}
+
+main {
+  width: min(100% - 32px, 480px);
+  margin: 40px auto;
+  padding: 24px;
+  background: white;
+  border-radius: 8px;
+}
+
+form {
+  display: grid;
+  gap: 12px;
+}
+
+input,
+button {
+  padding: 10px;
+  font: inherit;
+}
+
+button {
+  border: 0;
+  border-radius: 4px;
+  color: white;
+  background: #263b80;
+  cursor: pointer;
+}
+
+p {
+  overflow-wrap: anywhere;
+}
+
+/* Messages shown under the forms */
+.message {
+  margin: 0;
+}
+
+.message.error {
+  color: #b00020;
+}
+
+.message.success {
+  color: #1b7f3b;
+}
+
+/* Small text under the forms */
+.hint {
+  margin-bottom: 0;
+  font-size: 14px;
+  color: #555;
+}
