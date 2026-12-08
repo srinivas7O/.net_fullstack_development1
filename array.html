@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arrays</title>
+    <style>
+        body { font-family: monospace; padding: 20px; }
+        div { padding: 2px 0; }
+    </style>
+</head>
+<body>
+    <h2>Array Methods Output</h2>
+    <div id="output"></div>
+
+    <script>
+        // Prints to both the console and the page
+        function log(label, value) {
+            console.log(label, value);
+            const line = document.createElement("div");
+            line.textContent = label + " " + JSON.stringify(value);
+            document.getElementById("output").appendChild(line);
+        }
+
+        let arr = [5, 15, 25, "js", true, null];
+        log("arr:", arr);
+        log("arr[3]:", arr[3]);
+
+        const nums = new Array(100, 200, 300);
+        log("nums:", nums);
+
+        let marks = [50, 60, 70, 80];
+
+        marks.push(90, 95);
+        log("after push:", marks);
+
+        marks.pop();
+        log("after pop:", marks);
+
+        marks.unshift(10, 20);
+        log("after unshift:", marks);
+
+        marks.shift();
+        log("after shift:", marks);
+
+        marks.splice(2, 0, 55, "pass");
+        log("after splice(2, 0, 55, 'pass'):", marks);
+
+        marks.splice(1, 3, "new");
+        log("after splice(1, 3, 'new'):", marks);
+
+        marks.splice(1, 1);
+        log("after splice(1, 1):", marks);
+
+        let list = [1, 2, 3, 4, 5];
+        log("list:", list);
+        log("list.slice(1, 4):", list.slice(1, 4));
+        log("list.join('-'):", list.join("-"));
+    </script>
+</body>
+</html>
